@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: codeloom
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: codeloom-secrets
+  namespace: codeloom
+type: Opaque
+stringData:
+  database-url: "postgresql://codeloom:codeloom@postgres:5432/codeloom"
+  redis-url: "redis://redis:6379"
+  jwt-secret: "change-this-to-a-secure-random-string"

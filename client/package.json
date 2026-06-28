@@ -1,0 +1,51 @@
+{
+  "name": "codeloom-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.6.0",
+    "@reactflow/core": "^11.10.1",
+    "@reactflow/minimap": "^11.6.1",
+    "@reactflow/controls": "^11.1.15",
+    "@reactflow/background": "^11.2.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.3",
+    "react-query": "^3.39.3",
+    "zustand": "^4.5.0",
+    "socket.io-client": "^4.7.4",
+    "yjs": "^13.6.10",
+    "y-websocket": "^2.0.0",
+    "axios": "^1.6.5",
+    "lucide-react": "^0.312.0",
+    "clsx": "^2.1.0",
+    "react-hot-toast": "^2.4.1",
+    "@sentry/react": "^7.100.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12",
+    "vitest": "^1.2.1",
+    "@testing-library/react": "^14.1.2",
+    "jsdom": "^24.0.0"
+  }
+}

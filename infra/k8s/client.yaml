@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codeloom-client
+  namespace: codeloom
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: codeloom-client
+  template:
+    metadata:
+      labels:
+        app: codeloom-client
+    spec:
+      containers:
+      - name: client
+        image: codeloom/client:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: VITE_API_URL
+          value: "http://codeloom-server:4000"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: codeloom-client
+  namespace: codeloom
+spec:
+  selector:
+    app: codeloom-client
+  ports:
+  - port: 80
+    targetPort: 80
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: codeloom-ingress
+  namespace: codeloom
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: codeloom.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: codeloom-client
+            port:
+              number: 80
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: codeloom-server
+            port:
+              number: 4000
+      - path: /socket.io
+        pathType: Prefix
+        backend:
+          service:
+            name: codeloom-server
+            port:
+              number: 4000

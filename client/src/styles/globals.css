@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-700;
+  }
+  body {
+    @apply bg-surface-950 text-surface-100;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-150 
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 hover:bg-primary-500 text-white;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-700 hover:bg-surface-600 text-surface-100;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-surface-800 text-surface-300;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 hover:bg-red-500 text-white;
+  }
+  .input {
+    @apply w-full px-3 py-2 bg-surface-800 border border-surface-600 rounded-lg
+           text-surface-100 placeholder-surface-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500
+           transition-all duration-150;
+  }
+  .card {
+    @apply bg-surface-800 border border-surface-700 rounded-xl p-6;
+  }
+  .panel {
+    @apply bg-surface-900 border-r border-surface-700;
+  }
+}
+
+.react-flow__node {
+  @apply rounded-xl shadow-lg;
+}
+
+.react-flow__edge-path {
+  @apply stroke-primary-400 stroke-2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  @apply stroke-primary-300;
+}
+
+.react-flow__controls {
+  @apply bg-surface-800 border border-surface-700 rounded-lg shadow-xl;
+}
+
+.react-flow__controls-button {
+  @apply bg-surface-800 hover:bg-surface-700 text-surface-100 border-surface-700;
+}
+
+.react-flow__minimap {
+  @apply bg-surface-900 border border-surface-700 rounded-lg shadow-xl;
+}
+
+.react-flow__background {
+  @apply bg-surface-950;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-surface-500;
+}
